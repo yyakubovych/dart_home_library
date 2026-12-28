@@ -1,0 +1,6 @@
+Analyzing x1...
+
+  error - lib/reading_status.dart:76:62 - The type 'ReadingStatus' isn't exhaustively matched by the switch cases since it doesn't match the pattern 'Abandoned()'. Try adding a wildcard pattern or cases that match 'Abandoned()'. - non_exhaustive_switch_expression
+  error - lib/reading_status.dart:83:42 - The type 'ReadingStatus' isn't exhaustively matched by the switch cases since it doesn't match the pattern 'Abandoned()'. Try adding a wildcard pattern or cases that match 'Abandoned()'. - non_exhaustive_switch_expression
+
+2 issues found.

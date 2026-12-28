@@ -1,0 +1,123 @@
+> home_library --help
+Облік книг домашньої бібліотеки.
+
+Usage: home_library <command> [arguments]
+
+Global options:
+-h, --help    Print this usage information.
+-d, --data    Каталог із файлом library.json.
+              (defaults to "data")
+
+Available commands:
+  fetch    Знайти книги в Open Library і додати їх.
+  import   Додати книги з файлу CSV.
+  list     Показати книги з фільтрами й сортуванням.
+  stats    Показати підсумки та прогрес за жанрами.
+
+Run "home_library help <command>" for more information about a command.
+[код завершення: 0]
+
+> home_library import data/sample.csv
+Рядок 19 пропущено: полів 7 замість 8
+Рядок 20 пропущено: обсяг «багато» не є числом
+Рядок 21 пропущено: дати «2026-02-30» не існує
+Рядок 22 пропущено: ISBN «978-6171001131»: контрольна цифра має бути 8
+Рядок 23 пропущено: рік 2911 поза межами 1450–2026; прочитано 200 стор. із 128
+Додано: 17, уже були: 0, пропущено: 5
+[код завершення: 0]
+
+> home_library list --genre fantasy --sort pages --desc
+978-6172854689 | Френк Герберт | Дюна (1965), 656 стор. | читається, 90%
+978-6173590104 | Рей Бредбері | Марсіанські хроніки (1950), 296 стор. | не розпочато
+978-6173227390 | Станіслав Лем | Соляріс (1961), 272 стор. | прочитано 2026-11-21
+978-6172481977 | Рей Бредбері | 451 градус за Фаренгейтом (1953), 208 стор. | прочитано 2026-10-05
+Знайдено книг: 4
+[код завершення: 0]
+
+> home_library list --status reading
+978-6172119269 | Іван Багряний | Сад Гетсиманський (1950), 512 стор. | читається, 27%
+978-6172854689 | Френк Герберт | Дюна (1965), 656 стор. | читається, 90%
+978-6175070949 | Наталя Яковенко | Нарис історії середньовічної та ранньомодерної України (1997), 584 стор. | читається, 13%
+978-6176551782 | Роберт Мартін | Чистий код (2008), 448 стор. | читається, 87%
+Знайдено книг: 4
+[код завершення: 0]
+
+> home_library stats
+Книг: 17, дочитано: 10
+Прочитано сторінок: 3913 із 6112
+  роман: 70%
+  фантастика: 75%
+  детектив: 100%
+  історія: 53%
+  наука: 39%
+  поезія: 100%
+  програмування: 43%
+[код завершення: 0]
+
+> home_library fetch ray bradbury --limit 15
+Придатних книг: 12, додано нових: 12
+[код завершення: 0]
+
+> home_library list --author bradbury
+978-0808520719 | Ray Bradbury | Dandelion Wine (1946), 232 стор. | не розпочато
+978-8437644462 | Ray Bradbury | The Martian Chronicles (1950), 262 стор. | не розпочато
+978-0886821081 | Ray Bradbury | The veldt (1950), 44 стор. | не розпочато
+978-0553274493 | Ray Bradbury | The Illustrated Man (1951), 251 стор. | не розпочато
+978-0557076390 | Ray Bradbury | Fahrenheit 451 (1953), 190 стор. | не розпочато
+978-0435123604 | Ray Bradbury | The golden apples of the sun and other stories (1953), 241 стор. | не розпочато
+978-0345250407 | Ray Bradbury | The October Country (1955), 306 стор. | не розпочато
+978-0965020459 | Ray Bradbury | Something Wicked This Way Comes (1962), 278 стор. | не розпочато
+978-6073901864 | Ray Bradbury | I Sing the Body Electric! (1969), 306 стор. | не розпочато
+978-5550123492 | Ray Bradbury | The Halloween Tree (1972), 160 стор. | не розпочато
+978-0896217218 | Ray Bradbury | Death is a lonely business (1985), 277 стор. | не розпочато
+978-0553351262 | Ray Bradbury | Ray Bradbury Chronicles. 2/7 (1992), 52 стор. | не розпочато
+Знайдено книг: 12
+[код завершення: 0]
+
+> home_library import data/sample.csv
+Рядок 19 пропущено: полів 7 замість 8
+Рядок 20 пропущено: обсяг «багато» не є числом
+Рядок 21 пропущено: дати «2026-02-30» не існує
+Рядок 22 пропущено: ISBN «978-6171001131»: контрольна цифра має бути 8
+Рядок 23 пропущено: рік 2911 поза межами 1450–2026; прочитано 200 стор. із 128
+Додано: 0, уже були: 17, пропущено: 5
+[код завершення: 0]
+
+> home_library list --genre opera
+Помилка: "opera" is not an allowed value for option "--genre".
+
+Usage: home_library list [arguments]
+-h, --help      Print this usage information.
+-g, --genre     Лише книги цього жанру.
+                [novel, fantasy, detective, history, science, poetry, programming]
+-s, --status    Лише книги в цьому стані.
+                [unread, reading, finished]
+-a, --author    Частина імені автора.
+    --sort      Поле сортування.
+                [year (default), pages]
+    --desc      Від більшого до меншого.
+
+Run "home_library help" to see global options.
+[код завершення: 64]
+
+> home_library import missing.csv
+Файл «missing.csv»: Cannot open file
+[код завершення: 74]
+
+> home_library fetch dune --base-url http://localhost:1/
+Open Library: немає з’єднання: Удаленный компьютер отклонил это сетевое подключение
+[код завершення: 69]
+
+> home_library fetch dune --base-url https://openlibrary.org/nope/
+Open Library: сервер відповів кодом 404
+[код завершення: 76]
+
+> home_library fetch dune --base-url https://example.com/
+Open Library: немає з’єднання: HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(../../third_party/boringssl/src/ssl/handshake.cc:319))
+[код завершення: 69]
+
+> home_library --data ../bad list
+Пошкоджені дані: поле «genre»: потрібен тип String, отримано null
+[код завершення: 65]
+

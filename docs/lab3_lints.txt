@@ -1,0 +1,6 @@
+Analyzing x1...
+
+   info - example/lab3_demos.dart:38:14 - Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited' (if it is a 'Future'). - unawaited_futures
+   info - example/lab3_demos.dart:86:20 - 'Future'-returning calls in a non-'async' function. Try either making the enclosing function 'async' and awaiting the expression or wrapping the expression in 'unawaited'. - discarded_futures
+
+2 issues found.

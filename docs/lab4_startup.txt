@@ -1,0 +1,3 @@
+Середнє за 6 запусків із --help, мс
+dart run: 1486
+home_library.exe: 96

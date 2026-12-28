@@ -1,0 +1,16 @@
+00:00 +0: loading test\home_library_test.dart
+00:00 +0: test\home_library_test.dart: розбір і перевірка результат збігається з ЛР 1
+00:00 +1: test\home_library_test.dart: розбір і перевірка fromCsv кидає FormatException на пошкодженому рядку
+00:00 +2: test\home_library_test.dart: розбір і перевірка невідомий жанр виявляє вже розбір
+00:00 +3: test\home_library_test.dart: розбір і перевірка фабричний конструктор повертає наявний екземпляр
+00:00 +4: test\home_library_test.dart: розбір і перевірка дата й кількість сторінок мають узгоджуватися
+00:00 +5: test\home_library_test.dart: рівність однакові книги дають один елемент Set
+00:00 +6: test\home_library_test.dart: рівність без hashCode рівні об’єкти лишаються двома елементами
+00:00 +7: test\home_library_test.dart: стани читання фабрика вибирає підтип
+00:00 +8: test\home_library_test.dart: стани читання pagesLeft і nextStep розглядають усі підтипи
+00:00 +9: test\home_library_test.dart: домішка Paged працює для книги й журналу
+00:00 +10: test\home_library_test.dart: розширення рядків і дат
+00:00 +11: test\home_library_test.dart: Genre має поля та методи
+00:00 +12: test\home_library_test.dart: Repository замінює сутність із тим самим id
+00:00 +13: test\home_library_test.dart: аналітика та звіт
+00:00 +14: All tests passed!

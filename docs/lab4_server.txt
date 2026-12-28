@@ -1,0 +1,58 @@
+> GET /items (кількість книг)
+17 книг
+200 application/json; charset=utf-8
+
+> GET /items?genre=fantasy&status=unread 
+[{"isbn":"978-6173590104","author":"Рей Бредбері","title":"Марсіанські хроніки","year":1950,"pages":296,"genre":"fantasy","pagesRead":0,"finishedOn":null}]
+200 application/json; charset=utf-8
+
+> GET /items/978-6176189077 
+{"isbn":"978-6176189077","author":"Ліна Костенко","title":"Маруся Чурай","year":1979,"pages":224,"genre":"poetry","pagesRead":224,"finishedOn":"2026-12-20"}
+200 application/json; charset=utf-8
+
+> GET /items/978-0000000000 
+{"error":"книги 978-0000000000 немає"}
+404 application/json; charset=utf-8
+
+> GET /items?genre=opera 
+{"error":"невідомий жанр «opera»"}
+400 application/json; charset=utf-8
+
+> POST /items коректна книга
+{"isbn":"978-0306406157","author":"Іван Франко","title":"Захар Беркут","year":1883,"pages":240,"genre":"novel","pagesRead":0,"finishedOn":null}
+201 application/json; charset=utf-8
+location: /items/978-0306406157
+
+> POST /items та сама книга
+{"error":"книга 978-0306406157 уже є"}
+409 application/json; charset=utf-8
+
+> POST /items тіло «не JSON»
+{"error":"некоректне тіло запиту","details":["Unexpected character"]}
+400 application/json; charset=utf-8
+
+> POST /items {"isbn": 5}
+{"error":"некоректне тіло запиту","details":["поле «genre»: потрібен тип String, отримано null"]}
+400 application/json; charset=utf-8
+
+> POST /items "pages": 0
+{"error":"недопустимі значення","details":["обсяг 0 поза межами 1–5000","книгу дочитано, але немає дати прочитання"]}
+400 application/json; charset=utf-8
+
+> GET /authors 
+{"error":"маршрут не знайдено"}
+404 application/json; charset=utf-8
+
+--- Журнал сервера
+Сервіс: http://127.0.0.1:8137/items
+GET /items → 200, 2 мс
+GET /items → 200, 0 мс
+GET /items/978-6176189077 → 200, 0 мс
+GET /items/978-0000000000 → 404, 0 мс
+GET /items → 400, 0 мс
+POST /items → 201, 4 мс
+POST /items → 409, 6 мс
+POST /items → 400, 0 мс
+POST /items → 400, 0 мс
+POST /items → 400, 0 мс
+GET /authors → 404, 0 мс

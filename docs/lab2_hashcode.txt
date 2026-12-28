@@ -1,0 +1,12 @@
+--- Book без hashCode: dart analyze
+Analyzing x2...
+
+   info - lib/book.dart:116:17 - Missing a corresponding override of 'hashCode'. Try overriding 'hashCode' or removing '=='. - hash_and_equals
+
+1 issue found.
+
+--- Book без hashCode: вивід програми
+Дві однакові книги у Set: 2
+
+--- Book із == та hashCode: вивід програми
+Дві однакові книги у Set: 1

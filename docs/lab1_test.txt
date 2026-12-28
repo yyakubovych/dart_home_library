@@ -1,0 +1,12 @@
+00:00 +0: loading test\home_library_test.dart
+00:00 +0: test\home_library_test.dart: sample data: 22 рядки, 3 пошкоджені, 2 недопустимі
+00:00 +1: test\home_library_test.dart: parseLine описує кожен вид пошкодження
+00:00 +2: test\home_library_test.dart: parseDate відхиляє неіснуючі дати
+00:00 +3: test\home_library_test.dart: ISBN перевіряється за контрольною цифрою
+00:00 +4: test\home_library_test.dart: агрегація та групування
+00:00 +5: test\home_library_test.dart: сортування не змінює вхідний список
+00:00 +6: test\home_library_test.dart: firstByAuthor повертає запасне значення
+00:00 +7: test\home_library_test.dart: накопичувачі мають окремі захоплені змінні
+00:00 +8: test\home_library_test.dart: вік запису рахується в повних днях
+00:00 +9: test\home_library_test.dart: buildReport враховує іменовані параметри
+00:00 +10: All tests passed!
